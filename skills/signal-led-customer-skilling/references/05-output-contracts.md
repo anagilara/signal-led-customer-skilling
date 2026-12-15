@@ -86,9 +86,9 @@ Gate domains include purpose/privacy, outcome/cohort, access/environment, catalo
 
 | Trainer | Team | Local window and late flag | Free/busy per proposed day | Classification | Proposed role | Qualification status |
 | --- | --- | --- | --- | --- | --- | --- |
-| {name} | {manager} | {local start and end; late or not late} | {day: free, tentative or busy} | {clear all days, tentative holds only, partly free or not free} | {core first wave, core scale or second track, reserve} | {unverified unless evidenced} |
+| {name} | {manager} | {local start and end; late or not late} | {day: free, tentative or busy} | {clear all days, tentative holds only, partly free or not free} | {core first wave, core scale or second track, reserve} | {qualified_ready, not_listed, read_denied or not_checked} |
 
-Always add the gate "confirm course qualification and later-wave calendars" with an owner role. Free/busy is indicative only; it is not qualification, a hold or a booking.
+Always add the gate "confirm course qualification and later-wave calendars" with an owner role, unless the qualification read succeeded, in which case narrow it to "confirm later-wave calendars and MTTM acceptance of the qualification list". Free/busy is indicative only; it is not qualification, a hold or a booking. Fill the Qualification status column from the reference 04 qualification read (`qualified_ready`, `not_listed`, `read_denied` or `not_checked`), with the read time.
 
 Link each wave to its cohort learning-path decision and intended task/outcome. A generic learning theme is not a verified catalog title. Keep validated catalog mapping, official duration, time and monthly PDc internal; deduplicate overlapping learning across lenses.
 

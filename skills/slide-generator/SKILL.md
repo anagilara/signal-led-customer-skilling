@@ -1,3 +1,21 @@
+---
+name: slide-generator
+description: |
+  Generate the customer skilling training plan PowerPoint deck from template/template.pptx:
+  slide 1 is a customer-facing draft plan with a training schedule, slide 2 is an INTERNAL ONLY
+  plan with delivery logistics, PDc calculation, trainers and SWR deadline.
+  Called by signal-led-customer-skilling once proposed delivery sessions and slide inputs are
+  available. Also use when asked to "create the skilling plan slides", "build the training plan
+  deck", "generate the customer skilling PowerPoint" or "make the SWR submission slide".
+  Do NOT use for catalog lookups, trainer capacity reports, HTML reports or Word documents.
+  Output is a draft .pptx only; nothing is sent, booked or submitted.
+metadata: {
+  version: "1.1.32"
+}
+---
+
+# Slide Generator
+
 ## Populate the customer skilling PowerPoint template
 
 The input (training plan details and customer-specific information for the customer context, such as department, delivery preferences, and time zone) must be provided for all placeholders listed below. Missing or incomplete input may result in an inaccurate or incomplete training plan.

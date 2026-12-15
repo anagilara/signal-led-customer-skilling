@@ -4,8 +4,8 @@
   "version": "1.1.32",
   "id": "3f287312-fe62-4f2d-b0a0-16a625ceffaa",
   "developer": {
-    "name": "<Your name or organization>",
-    "websiteUrl": "https://example.com",
+    "name": "CSM Support Team of MTT",
+    "websiteUrl": "https://true-while.github.io/signal-led-customer-skilling/",
     "privacyUrl": "https://example.com/privacy",
     "termsOfUseUrl": "https://example.com/terms"
   },
@@ -25,6 +25,9 @@
   "agentSkills": [
     {
       "folder": "./skills/signal-led-customer-skilling"
+    },
+    {
+      "folder": "./skills/slide-generator"
     }
   ]
 }

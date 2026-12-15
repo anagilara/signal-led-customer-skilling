@@ -26,6 +26,8 @@ $dist = Join-Path $root "dist"
 $zipPath = Join-Path $dist "signal-led-customer-skilling.zip"
 
 $itemsToPackage = @("manifest.json", "color.png", "outline.png", "skills")
+# Folders (by name, at any depth) that must never end up in the ZIP.
+$excludedFolders = @("catalog", ".github", "dist", "docs")
 foreach ($item in $itemsToPackage) {
     if (-not (Test-Path (Join-Path $root $item))) {
         throw "Required item not found: $item (run this script from the unzipped repository, inside its scripts folder)"
@@ -46,6 +48,7 @@ try {
         $files = if ((Get-Item $sourcePath).PSIsContainer) { Get-ChildItem -Path $sourcePath -Recurse -File } else { Get-Item $sourcePath }
         foreach ($file in $files) {
             $entryName = $file.FullName.Substring($root.Length).TrimStart('\', '/').Replace('\', '/')
+            if ($entryName.Split('/') | Select-Object -SkipLast 1 | Where-Object { $excludedFolders -contains $_ }) { continue }
             [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $file.FullName, $entryName, [System.IO.Compression.CompressionLevel]::Optimal)
         }
     }

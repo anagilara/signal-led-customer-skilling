@@ -49,6 +49,10 @@ https://msit.powerbi.com/groups/me/reports/5b42a6b6-e7ef-4686-876d-96df4f991dc8/
 
 **S-AVAILABILITY:** AMS MTT trainer bench and calendar free/busy. The bench is resolved at run time from the org chart under Erin Jacobsen (erinj@microsoft.com); at the November 2026 baseline it held about 35 trainers across the teams of Renato Strianese, Peter O'Keefe, Tracey Carisch and Gauthier Choquet. Free/busy reads are indicative availability only, not qualification, holds or bookings. Trainer names and calendar classifications are internal only.
 
+**S-QUALIFICATION:** Delivery Resource Characteristics, Active Bookable Resource Characteristics view, esiadmin Dynamics 365 (table `bookableresourcecharacteristic`), supplied by the user on 2026-12-15 with the filter rating value = Qualified Ready and characteristic not HILT, VILT or Blended learning. Read-only. It is the course qualification evidence for a trainer and catalog item. The column names, the characteristic-to-catalog mapping and the freshness rule are not verified and need a `DESCRIBE` check and owner confirmation. Trainer names and qualification rows are internal only.
+
+https://esiadmin.crm.dynamics.com/main.aspx?appid=722b5c82-0825-40db-b769-3603d146879f&pagetype=entitylist&etn=bookableresourcecharacteristic&viewid=7e7fe0be-277f-4f14-9484-261412680ab4&viewType=1039
+
 **S-PDCRULE:** PDc estimating rule supplied and approved by the skill owner, Gauthier Choquet, on November 11, 2026: 1 PDc per trainer delivery day, plus 1 prep PDc per virtual delivery line, plus 2 travel PDc per in-person delivery, with worked examples of 5 PDc for a 3-day in-person CIE immersion and 4 PDc for a 2-day on-site immersion. It is a planning estimate rule, not an approved system calculation.
 
 **S-DECK:** User-linked presentation. Content and title were not read because sensitivity-label verification failed. No slide content is reconstructed or attributed in this specification. A future authorized readable copy may be reconciled as a separately logged change.

@@ -64,7 +64,7 @@ All of the above were active, MTT indicator and PDc eligible at that check.
 
 An expired hold has `reported_state=held`, `effective_state=expired`, and is not described as reserved. Revalidate the match; do not silently promote or reuse it. Stale confirmation is historical until revalidated. The record retains both source state and effective state.
 
-Check Ready and Validate qualification meanings with MTTM for the exact content/version. A combined measure is not bookability proof. In Progress is not delivery-ready evidence. Check live conflicts, leave, prep, travel and backup separately. Teaching-zone ability is not home country.
+Use the Qualified Ready rows from the qualification source below for the exact content/version, and confirm the Ready and Validate meanings with MTTM. A combined measure is not bookability proof. In Progress is not delivery-ready evidence. Check live conflicts, leave, prep, travel and backup separately. Teaching-zone ability is not home country.
 
 ### Trainer availability search and continuity
 
@@ -73,8 +73,23 @@ Search availability across all AMS MTTs, not only the requesting manager's team.
 1. **Resolve the bench at run time.** Read the org chart under Erin Jacobsen (erinj@microsoft.com), for example the `org_chart` relation with that root, and keep trainers only. At the November 2026 baseline this was about 35 trainers across the teams of Renato Strianese, Peter O'Keefe, Tracey Carisch and Gauthier Choquet; that count and team list are a baseline description, not a default. Record the retrieval time.
 2. **Read free/busy for the proposed delivery days** in the customer teaching time zone, using a read-only calendar free/busy capability discovered at run time. Do not open event details beyond free/busy.
 3. **Classify each trainer** as clear all days, tentative holds only, partly free or not free across the proposed days. Flag trainers whose local time makes the teaching window late (for example a trainer in Brazil for a late Pacific window) and record their home time zone and local window.
-4. **Propose a continuity core team.** Name 2 or 3 trainers who stay across all waves. Assign 1 or 2 of them to the first wave, preferring a trainer already supporting the customer, and name the third as the scale or second-track trainer. Keep the wider AMS bench as reserve only. Assign one trainer per delivery day by default.
-5. **Keep the gate open.** Calendar free/busy is indicative only. It is not course qualification, a hold or a booking. Always list "confirm course qualification and later-wave calendars" as a gate with an owner role. A free calendar never moves a capacity state above Indicative without the Matched evidence in the table above.
+4. **Propose a continuity core team** after the qualification check in step 5. Name 2 or 3 trainers who stay across all waves. Assign 1 or 2 of them to the first wave, preferring a trainer already supporting the customer, and name the third as the scale or second-track trainer. Keep the wider AMS bench as reserve only. Assign one trainer per delivery day by default. Assign 1 or 2 of them to the first wave, preferring a trainer already supporting the customer, and name the third as the scale or second-track trainer. Keep the wider AMS bench as reserve only. Assign one trainer per delivery day by default.
+5. **Check course qualification** for each trainer who is clear or partly free, using the qualification source below, for the exact catalog item in the proposed wave. Record `qualification_status` as `qualified_ready`, `not_listed`, `read_denied` or `not_checked`. Choose the continuity core team only from trainers who are both free and `qualified_ready`. A free but not-listed trainer stays reserve at most, with the reason stated.
+6. **Keep the gate open for what remains unverified.** Calendar free/busy is indicative only. It is not course qualification, a hold or a booking. Without a successful qualification read, list "confirm course qualification and later-wave calendars" as a gate with an owner role. After a successful read, narrow the gate to "confirm later-wave calendars and MTTM acceptance of the qualification list". A free calendar plus a qualified trainer supports Matched only when the other Matched evidence in the table above is also present; free/busy alone never moves a capacity state above Indicative.
+
+### Trainer qualification source (as of December 2026)
+
+Course qualification is readable, read-only, in the esiadmin Dataverse environment, table `bookableresourcecharacteristic` (the Delivery Resource Characteristics, Active Bookable Resource Characteristics view). Read it with a SQL SELECT (`ExecuteSql`) against target `esiadmin`, or through the model-driven app list when SQL is unavailable. Each row links one trainer (bookable resource) to one characteristic with a rating value.
+
+**Filter:** active rows only; rating value = `Qualified Ready`; characteristic name is not `HILT`, `VILT` or `Blended learning`. Those three characteristics describe delivery modality, not course content, so they must not count as course qualification. Match the remaining characteristic to the catalog item (`msdyn_name` or `esi_title` from the catalog read) and compare the version where the characteristic name carries one. Confirm the exact column and lookup names with `DESCRIBE bookableresourcecharacteristic` on the target if a query is refused, as the lookups are expected to be the resource, characteristic and rating value.
+
+| Result | Meaning |
+| --- | --- |
+| Row with Qualified Ready for the exact catalog item | Course qualification evidence for that trainer and item, as of the read time. |
+| No row, or a lower rating value | `not_listed`. Not qualified for planning, and never inferred from a related course. |
+| Characteristic name does not map cleanly to one catalog item or version | Pending. Record the ambiguity and ask MTTM. Do not guess a match. |
+
+Qualification evidence is separate from modality. Teaching modality (virtual, in person, blended) is checked from the modality characteristics only as supporting context and never substitutes for the course row. If the read is denied or fails, record the denial, mark every trainer `read_denied`, keep the original qualification gate open and use no alternate identity or permission escalation. Trainer names and qualification rows stay on the internal view only. Record the retrieval time and, because no owner freshness rule is supplied, disclose the age and re-read before any operational decision.
 
 Trainer names, home time zones and free/busy classifications stay on the internal view only. Never rank trainers on performance; the classification describes calendar state only.
 
