@@ -7,8 +7,7 @@ description: |
   Use when an MTT asks: "details for my class today", "who's enrolled in ClassID <ClassID>", "Teams join
   link for my class", "student lab code for delivery X", "how many registered / attended /
   no-showed", "what are my classes this week", "what's my next delivery".
-  Do NOT use for: post-delivery feedback (use mtt-skilling-insights), student link recaps (use
-  mtt-class-recap), run-of-show / pacing (use mtt-class-timeline), meeting
+  Do NOT use for: post-delivery feedback (use mtt-skilling-insights), meeting
   recaps (use meeting-intel), or sales pipeline (use the dynamics-365-sales plugin).
 metadata:
   version: "1.1.0"
@@ -33,15 +32,12 @@ Trigger when the trainer asks about a class/delivery's data, e.g.:
 - "How many registered / attended / no-showed for `<X>`?"
 - "List the trainers on delivery `<X>`"
 - "What's my **trainer profile** / what's my **teach utilization**?" (self-scoped — My trainer profile lookup)
-- "Build a **class recap** for my class" (end-of-class link summary — hands off to the **mtt-class-recap** skill)
 
 ## When NOT to Use
 
 | If the ask is… | Use instead |
 |---|---|
 | Capture / prepare post-delivery feedback, "MTT feedback", "Dynamics entry for my delivery" | **mtt-skilling-insights** |
-| Student-facing class **link recap** post | **mtt-class-recap** |
-| **Run-of-show**, pacing sheet, demo blow-by-blow, transcript→deck alignment | **mtt-class-timeline** |
 | Sales **accounts / opportunities / leads / pipeline / deals** (MSX org) | **dynamics-365-sales** plugin |
 | Summarise or recap a **meeting you attended** (standup, 1:1, work meeting), extract action items / decisions / notes | **meeting-intel** |
 | **Send / post a class message** to the meeting chat (lab-access, course resources, a worded post) | **mtt-teams-message** |
@@ -90,10 +86,9 @@ Identity and the delivery anchor come from the shared **`mtt-esiadmin-lookup`** 
 
 ## Workflows
 
-Two groups — **🔎 Lookups** (read-only retrieval) and **🔁 Class recap** handoff. **Full step-by-step detail is in `references/procedure.md`; adjustable defaults in `references/customisation.md`.** Load `procedure.md` before executing any branch.
+Class and delivery lookups (**🔎 Lookups**, read-only retrieval). **Full step-by-step detail is in `references/procedure.md`; adjustable defaults in `references/customisation.md`.** Load `procedure.md` before executing any branch.
 
 - **🔎 Lookups** — find my class(es) (single via `mode:delivery`, list via `mode:identity` + booking query), deliveries by course code, my trainer profile / utilization (`includeProfile`), support & escalation (`delivery.support`), class details (all-trainers + join link + schedule), roster & attendance (`mode:roster`; `includeHistory` for learner backgrounds), real-time check-in (`includeCheckin` → `delivery.liveCheckin`), **live enrollment & check-in tracking** across today's deliveries (shape-aware: single · multi-class · multi-day retention; cheap enrolled + check-in by default, opt-in unique/overlap aggregates with refresh deltas), and the full Teams invite.
-- **🔁 Class recap** — hand off to **mtt-class-recap** with clean inputs (join URL / thread id, ClassID, course code + title, any scope), then step aside.
 - **Next steps** — Course information (class details) is the default first action; after it and each branch, offer **phase-aware next steps** (read `delivery.phase`; ≤3, led by the most logical for the phase — see *Next steps & loop-back* in `procedure.md`), and keep the resolved delivery in context.
 
 ## Output — presenting class details
@@ -147,7 +142,6 @@ Next (Upcoming) — want the class report (role mix + enrolment), the roster, or
 - **Flag canceled deliveries.** If `delivery.isCanceled` (resolver-derived from `msdyn_systemstatus` 690970005), say so prominently — never present a canceled class as live.
 - **Counts: live roster wins.** Prefer `roster.checkinCounts` / `roster.activeCount` (authoritative) over the work-order count fields; when you use the cheap WO counts without a roster, caveat them as "system count, may lag."
 - **Live tracking is shape-aware and cheap by default.** Detect the delivery shape (one-class · multi-class · multi-day) before rendering — never print a 1×1 overlap matrix or a "unique vs total" line for a single class. Default and every refresh stay on the cheap enrolled + check-in read; the unique / overlap / retention aggregates need a full roster fan-out, so they're opt-in (offer once, remember the choice) and recomputed only when an enrolled count moved.
-- **Class recap is delegated, not rebuilt.** Hand off to **mtt-class-recap** with clean inputs and step aside.
 - **"Post to class" is student-facing MESSAGES only — never internal reports.** The post-to-class branch (hands off to **mtt-teams-message**) sends student-facing messages to the class meeting chat: lab access, learning resources, day plan, icebreaker, break, closing wrap-up, or a worded post. It is **not** a channel for the internal Delivery Summary or any trainer-internal report (**mtt-report-builder**) — those are trainer-facing artifacts. Never route a report through this branch, and never offer — or act on a request — to post/send a Delivery Summary to the class (student) chat; it stays internal (the trainer's own self-chat, a colleague/TPM, print to PDF).
 - **If the Teams-send connector is unavailable, be explicit and non-destructive.** When hand-off to **mtt-teams-message** cannot post due to tool/connector unavailability, say posting was unavailable right now, provide/retain copyable message text, and offer retry; never claim a send succeeded and never auto-reroute to a different chat.
 - **v2 envelope fields are best-effort** — `catalog`, the enriched `customer`, `support`, `status`, `modality`, `language`, and the extra counts may be null for a given delivery; show only non-null values, never fabricate. Support info is **on-request** (the branch-menu item), not inline in class details.

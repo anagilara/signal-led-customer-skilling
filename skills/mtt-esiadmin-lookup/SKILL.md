@@ -27,10 +27,6 @@ A user request is always handled by a sibling skill, which then calls this resol
 Never route a user-facing task here — delegate:
 
 - Class details / roster / attendance / Teams invite / lab-access or break posts → use mtt-class-lookup.
-- Trainer schedule / non-delivery checks (PTO, prep, holidays, open days, duplicate bookings) → use mtt-time-intel.
-- Capture / prepare MTT Post Delivery Feedback → use mtt-delivery-debrief *(if available; otherwise state that feedback drafting is unavailable in this package, retain any resolved data, and do not emulate it here)*.
-- Build a student-facing class link recap → use mtt-class-recap.
-- Run-of-show / pacing / demo blow-by-blow → use mtt-class-timeline.
 - Sales accounts / opportunities / pipeline → use the dynamics-365-sales plugin.
 
 This skill only resolves identity + the delivery anchor and returns the JSON envelope; every outward
@@ -49,7 +45,7 @@ The optional opt-in flags each carry cost / PII / caching nuance — **full per-
 
 | Flag | Mode | Adds | Key note |
 |---|---|---|---|
-| `includeProfile` | identity | `identity.profile` (utilization) | fresh, never cached; used only by callers that need profile basics; `mtt-time-intel` v1.0.0 does not request it |
+| `includeProfile` | identity | `identity.profile` (utilization) | fresh, never cached; used only by callers that need profile basics |
 | `mode:roster` | roster | `roster.students[]` (+ `roleFamilies` in `full`) | opt-in, name-suppressed, fresh/never cached |
 | `rosterDetail` | roster | `light` skips the per-learner contact fan-out | default **`full`** (roles/employers/languages via one contact read per learner — the latency-dominating fan-out; authoritative composition counts + `roleFamilies`); set **`light`** for a labels-only roster (`learnerId` + `displayLabel` + check-in status from the single registrations read) — the fast path for a bare "who's enrolled", with reduced registration-derived counts and no `roleFamilies` |
 | `includeNames` | roster | per-learner `firstName`/`lastName` | default **false**; explicit name-anchored asks only |
@@ -57,14 +53,13 @@ The optional opt-in flags each carry cost / PII / caching nuance — **full per-
 | `includeOrgIndustry` | roster | `roster.orgs` (employer → industry, **domain-first**) | one account read per distinct employer key |
 | `includeCheckin` | delivery | `delivery.liveCheckin` | one event read, no per-learner walk; excludes `esi_attendancecount` |
 | `includeCustomerAccount` | delivery / roster | enriched `delivery.customer` (city/country/id) | default **false**; one account read |
-| `includeCatalog` | delivery | `delivery.catalog` | default **false**; recap + course-resources set it |
+| `includeCatalog` | delivery | `delivery.catalog` | default **false**; course-resources post sets it |
 | `mode:schedule` | schedule | `schedule` block (deliveries + NDTs + counts) | one bookings query, excludes Canceled; self-scoped |
-| `includeDeliveryType` | schedule | `deliveryType` + `registrationHealth` (+ `workOrderId`) on each `schedule.deliveries[]` | opt-in; one work-order read per delivery; used by callers such as the mtt-delivery-debrief feedback audit, not by `mtt-time-intel` v1.0.0 |
-| `includeFeedbackStatus` | schedule | `workOrderId` + `feedback` (`{exists, feedbackId, createdOn}`) on each `schedule.deliveries[]` | opt-in; one Post Delivery Feedback read per delivery; pairs with `includeDeliveryType` for the mtt-delivery-debrief feedback audit |
+| `includeDeliveryType` | schedule | `deliveryType` + `registrationHealth` (+ `workOrderId`) on each `schedule.deliveries[]` | opt-in; one work-order read per delivery; set only by callers that need delivery-type or registration-health fields |
+| `includeFeedbackStatus` | schedule | `workOrderId` + `feedback` (`{exists, feedbackId, createdOn}`) on each `schedule.deliveries[]` | opt-in; one Post Delivery Feedback read per delivery; pairs with `includeDeliveryType` for a feedback audit |
 
 **Identity is resolved in every case EXCEPT** an explicit `classId`/`workOrderId` with
-`fieldset:learner` — that one path resolves the work order directly with no identity lookup (it's the
-mtt-class-recap case).
+`fieldset:learner` — that one path resolves the work order directly with no identity lookup.
 
 Example invocations (plain language is fine): *"resolve identity"* · *"resolve delivery for my class
 today, trainer fieldset"* · *"resolve delivery for ClassID `<ClassID>`, learner fieldset"* · *"resolve

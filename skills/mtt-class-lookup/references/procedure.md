@@ -100,19 +100,11 @@ For "enrollment numbers for my classes today", live combined tracking across one
 
 Message composition templates and Teams send orchestration live in the shared messaging framework skill, **not** here.
 
-- This skill owns **lookup and recap handoff only**.
+- This skill owns **lookup only**.
 - **Scope — student-facing messages only, never internal reports.** This branch posts student-facing class messages (lab access, learning resources, day plan, icebreaker, break, closing, worded post) to the class meeting chat. It is **not** for the internal Delivery Summary or any `mtt-report-builder` report — never route a report through it, and never post/send a Delivery Summary to the class (student) chat (it's trainer-internal; keep it to self-chat, a colleague/TPM, or PDF).
 - **Pass the already-resolved envelope so nothing is re-looked-up.** Hand off to `mtt-teams-message` with the resolved `chat_id` (from the calendar `onlineMeeting.joinUrl`, or the attached meeting), the **ClassID**, **course code + title**, and — when present — the **student lab code** and **survey URL**. It owns both templating and the confirm-first send; step aside once handed off — don't pre-compose or pre-send here.
 - **High-value moments to offer the hand-off** (each maps to a `mtt-teams-message` template): right after showing the **lab code** → *post the Lab Access message*; at start of day → *post the Day plan* (run of show + breaks), an *Icebreaker*, or the joining details; for resources → *Learning Resources*; at class end → the *Closing wrap-up*; anytime → a *Break* ping or a *free-form* post. The envelope this skill already resolved covers every placeholder those templates need.
 - **Connector-unavailable fallback.** If the delegated send path reports Teams-post tooling/connector unavailability, state clearly that posting is unavailable now, keep or return the copyable message text, and offer retry. Never imply a successful post and never auto-reroute to a different chat target.
-
-### 🔁 Class recap (hand off to the mtt-class-recap skill)
-
-For an end-of-class **link recap** post, this skill does **not** build the recap itself — it **hands off to the dedicated `mtt-class-recap` skill**, which owns that output end-to-end.
-
-1. **Invoke `mtt-class-recap` directly** (via the skill system) — don't pre-build, summarise, or template the recap here.
-2. **Pass only the inputs it needs**, grounded in the resolved delivery: the meeting / chat reference (the join URL or `19:meeting_…@thread.v2` thread id), the **ClassID**, the **course code + title**, and any scope the trainer stated (e.g. "Day 1 of 4 — only part of the learning paths covered").
-3. **Do not shape its output with this conversation.** `mtt-class-recap` runs its own Fetch → Identify → Collect → Categorise → Format → Verify and produces its own file and posting flow. Once handed off, step aside — never reformat, re-scope, or post-process what it returns based on anything earlier in this chat. Your only job is to supply clean inputs.
 
 ### Next steps & loop-back (phase-aware — coach into the logical follow-up)
 
@@ -122,7 +114,7 @@ For an end-of-class **link recap** post, this skill does **not** build the recap
 |---|---|---|
 | **Upcoming** (future) | **Class report** — role/industry mix + enrolment health (hands off to **mtt-report-builder**) | roster & role mix · post joining details / day plan to the class chat (**mtt-teams-message**) |
 | **In progress** (present) | **Live check-in** now (`includeCheckin`) | lab-access / resources post (**mtt-teams-message**) · Class report for the role mix |
-| **Completed** (past) | **Class recap** links (hands off to **mtt-class-recap**) | post-delivery feedback (**mtt-delivery-debrief**, *if available; otherwise state that feedback drafting is unavailable in this package and retain the class details*) · Class report (final attendance / role mix) |
-| **Canceled** | — state the cancellation; offer nothing delivery-specific | trainer schedule / open-day check (**mtt-time-intel**) only |
+| **Completed** (past) | **Class report** (final attendance / role mix) | roster & attendance review |
+| **Canceled** | — state the cancellation; offer nothing delivery-specific | — |
 
-**Available any phase, but only when relevant / on request** (not part of the default ≤3): support & escalation · Teams join link / full invite · trainer schedule / open-day check (**mtt-time-intel**). **Never** a submit/write option — this skill is read-only to Dynamics. There's no "Done" item; the trainer ends the loop by moving on.
+**Available any phase, but only when relevant / on request** (not part of the default ≤3): support & escalation · Teams join link / full invite. **Never** a submit/write option — this skill is read-only to Dynamics. There's no "Done" item; the trainer ends the loop by moving on.

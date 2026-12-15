@@ -17,8 +17,6 @@ consistent across the bundle.
 **Consumers wrap it with their own sections + menu — the fragment itself carries no menu:**
 - `mtt-report-builder` — follows the card with the saved-file pointer / handle and an optional
   next-step line; the fragment itself stays card-only.
-- `mtt-delivery-debrief` — appends the per-field summary + a paste-source pointer (saved markdown file) + the
-  **copy-from-file / edit** next-step menu (read-only to Dynamics — no submit/write option).
 - `mtt-class-lookup` — appends the class links (join / lab code, kept in text) + its
   read-only **phase-aware next steps** (≤3, led by `delivery.phase`). **Never** a
   submit/write menu — class-lookup is read-only to Dynamics.
@@ -45,7 +43,7 @@ Invoke the **render-ui** skill first, then `render_ui` (one call). Build these t
    `includeCheckin`).
 3. **Role-family bar chart** — a `Chart.HorizontalBar` (or `Chart.VerticalBar`) built directly
    from the resolver's pre-computed **`roster.roleFamilies`** (count-descending). Use
-   **`.attended`** for a post-delivery / attended view (mtt-delivery-debrief, and class-lookup once a
+   **`.attended`** for a post-delivery / attended view (class-lookup once a
    class has run) or **`.registered`** for an enrolment / pre-delivery view — both are already
    bucketed by the **canonical role→family map** in `mtt-esiadmin-lookup`, so **no local mapping is
    applied here**. **Mandatory whenever a roster resolved;** omit it (and say so in the card) when
@@ -71,5 +69,5 @@ Invoke the **render-ui** skill first, then `render_ui` (one call). Build these t
   `categorical*` name — and set a whole-chart palette only via `colorSet` with one of the six `ChartColorSet`
   values (`categorical`, `sequential`, `diverging`, `sequentialRed/Green/Yellow`).
 - **The fragment carries no menu.** The consuming skill appends its own next-step block
-  (report-builder: saved-file pointer / handle; mtt-delivery-debrief: copy-paste / edit menu; class-lookup:
+  (report-builder: saved-file pointer / handle; class-lookup:
   read-only phase-aware next steps). **None writes to Dynamics.**

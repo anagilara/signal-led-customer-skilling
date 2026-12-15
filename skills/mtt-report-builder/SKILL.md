@@ -8,10 +8,8 @@ description: |
   Use only for explicit HTML report asks such as: "make an HTML report for delivery <id>",
   "build the delivery summary", "pre-delivery report for my class", or "render class info as HTML"
   (legacy "dashboard" accepted).
-  Do NOT use for data retrieval (use mtt-class-lookup or mtt-esiadmin-lookup), student recap posts
-  (use mtt-class-recap), post-delivery feedback (use mtt-delivery-debrief *(if available)*), run-of-show pacing
-  (use mtt-class-timeline), trainer schedule checks (use mtt-time-intel), or non-HTML docs
-  (use docx/pdf/pptx).
+  Do NOT use for data retrieval (use mtt-class-lookup or mtt-esiadmin-lookup)
+  or non-HTML docs (use docx/pdf/pptx).
 metadata:
   version: "0.2.14"
   category: productivity
@@ -42,11 +40,7 @@ gather data on the ad-hoc path.
 | If the ask is… | Use instead |
 |---|---|
 | Look up delivery / roster / attendance / class data | **mtt-class-lookup** / **mtt-esiadmin-lookup** |
-| A student-facing **text** link recap | **mtt-class-recap** |
-| Post-delivery feedback (paste-ready) | **mtt-delivery-debrief** *(if available; otherwise state that feedback drafting is unavailable in this package and retain the report data)* |
 | Query, summarize, or analyze existing post-delivery feedback records by date/account/course/country/custom format | **the external Skilling Insights skill** *(if available; otherwise state that existing-record analysis is unavailable and do not emulate it)* |
-| Run-of-show / pacing / demo guide | **mtt-class-timeline** |
-| Trainer schedule, open-day, or duplicate-booking checks | **mtt-time-intel** |
 | A Word document | use **docx** |
 | A PDF or PowerPoint document | use **pdf** / **pptx** |
 
@@ -95,8 +89,8 @@ recap of the report body:
    **internal, trainer-facing** artifact (it carries trainer-internal fields — lab code, TPM instructions,
    registration health — and is **not** a student deliverable). Any next step you offer must stay internal:
    share it to the trainer's **own** Teams self-chat, send it to a **colleague/TPM**, print to PDF, or move on
-   to a recap / live check-in. **Never offer — or agree — to post or send it to the class (student) meeting
-   chat.** A student-facing post is the `mtt-class-recap` / `mtt-teams-message` job, not this report. Keep next steps to **≤3 and phase-aware** (read `delivery.phase`): **Upcoming** → roster / post the day plan (`mtt-teams-message`); **In progress** → live check-in / lab-access post; **Completed** → class recap (`mtt-class-recap`) / delivery-debrief feedback (`mtt-delivery-debrief`) — the report file itself always shared internally only.
+   to a live check-in. **Never offer — or agree — to post or send it to the class (student) meeting
+   chat.** A student-facing post is the `mtt-teams-message` job, not this report. Keep next steps to **≤3 and phase-aware** (read `delivery.phase`): **Upcoming** → roster / post the day plan (`mtt-teams-message`); **In progress** → live check-in / lab-access post; **Completed** → final attendance / role mix review — the report file itself always shared internally only.
 3. **Do NOT** re-derive the report's contents as chat prose (role / industry / org bullet lists) — the
    HTML file and the card already carry them; a hand-written recap duplicates them and drifts from the
    standard. The card is the family-level view; the HTML Delivery Summary carries the same role-family chart
@@ -192,7 +186,7 @@ The render assets this skill loads on demand:
   artifact (lab code, TPM instructions, registration health, composition), **not** a student deliverable. Do not
   offer — or act on a request — to post/send it to the class (student) meeting chat; onward sharing stays internal
   only (the trainer's own self-chat, a colleague/TPM, print to PDF). Student-facing posting belongs to
-  `mtt-class-recap` / `mtt-teams-message`.
+  `mtt-teams-message`.
 - **Language caveat when it matters** — `esi_language` is a portal tag. It's mentioned in the summary only when genuinely mixed (no single language ≥90%); when it is, carry the caveat and don't assert a spoken preference. The LANGUAGE chart always shows the distribution.
 - **Preferences** — read `mtt-skill-preferences` only if this skill gains a governing key (none in v1;
   candidate: a default report `style`). Don't fetch it otherwise.

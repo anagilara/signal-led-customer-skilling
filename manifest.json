@@ -28,6 +28,18 @@
     },
     {
       "folder": "./skills/slide-generator"
+    },
+    {
+      "folder": "./skills/mtt-class-lookup"
+    },
+    {
+      "folder": "./skills/mtt-esiadmin-lookup"
+    },
+    {
+      "folder": "./skills/mtt-report-builder"
+    },
+    {
+      "folder": "./skills/skilling-catalog"
     }
   ]
 }
