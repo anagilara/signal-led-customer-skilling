@@ -26,6 +26,64 @@ The input (training plan details and customer-specific information for the custo
 
 Use `template.pptx` as the base presentation from folder `template`. Replace all placeholders using current customer-specific data. Never reuse example values as defaults.
 
+### File handling
+
+1. **Never edit the template in place.** Treat `template/template.pptx` as read-only. Create a working copy named `<Customer>_Skilling_Plan_DRAFT.pptx` (customer name from the input, letters, digits and underscores only) in the user's working or output folder, not inside the plugin folder. If the file already exists, add a numeric suffix instead of overwriting it.
+2. **Check the copy before editing.** Confirm that the copy exists and opens, and that it has the same two slides as the template. If the copy fails, report the error text and the path you tried, retry once in a different writable location, and stop if that also fails. Never continue on a file whose state is unknown, and never report a deck as generated when a copy or edit step returned an error.
+3. **Edit only the copy, in as few passes as possible.** Collect every replacement first, apply them together, and check the result of each edit step. If an edit step reports an error, reopen the file, find which replacements applied, and redo only the missing ones. Do not repeat an edit that already succeeded.
+4. **Verify after editing.** Reopen the saved file and read the text of both slides. Confirm that no `{` or `}` placeholder remains, that no text from the template's original customer remains, and that the session count, dates, seats and PDc total match the input. Report the file name and location, plus any field left as **TBD** or **Pending confirmation**.
+5. **Do not leave extra files.** Remove temporary files you created. Return only the final deck.
+
+### Table capacity and fit
+
+The template's two schedule tables are designed for a header row plus 10 session rows, and they sit above the bottom margin and the other shapes on the slide.
+
+- Up to 10 sessions: fill the existing rows as designed.
+- 11 to 12 sessions: add rows by copying an existing row, then reduce the table font by one step and the row height just enough that the table stays above the bottom margin and does not overlap any other shape.
+- More than 12 sessions: do not shrink the text further. Combine sessions that share a date and topic into one row, or split the schedule over a continuation slide with the same layout and header, and say so in the speaker notes.
+- After editing, confirm that each table's bottom edge is inside the slide and clear of other shapes. Keep text short (for example "Tue Aug 6, 2:00 PM" and "Topic A + Topic B") before reducing font sizes. Never shrink text below a readable size or truncate a value silently.
+
+### Content length limits (prevent overlap)
+
+Every placeholder sits in a fixed-size box with no auto-fit, so text that is too long spills into the neighbouring box. Keep each value within the limit below. Count characters including spaces and apply the limit to the final text. The limits were derived from each box's size and font in the current template (about 0.5 of the font size per character, with a 0.1 inch inset on each side).
+
+**Slide 1 (customer-facing)**
+
+| Field | Max characters | Basis |
+|---|---|---|
+| `{title}` | 36 | 3 lines, 22 pt bold, 2.7 in wide box |
+| `{customer-name}` | 40 | 2 lines, 14 pt bold, shares a box with `{period-scope}` |
+| `{period-scope}` | 55 | 2 lines, 12 pt |
+| `{session-period}` | 55 | 1 line, 24 pt bold, 9.2 in wide |
+| Class pattern sentence under `{session-period}` | 150 | 2 lines, 14 pt |
+| `{step1-name}`, `{step2-name}`, `{step3-name}` | 25 | 1 line, 14 pt bold, 2.9 in wide card |
+| `{step1-desc}`, `{step2-desc}`, `{step3-desc}` | 60 | 2 lines, 12 pt |
+| `{deadline}` (date text only) | 30 | 1 line, 14 pt bold |
+| Confirmation list sentence | 240 | 3 lines, 12 pt |
+| `{how-runs}` | 3 to 5 statements, each 50 or fewer, 220 in total | about 10 lines, 12 pt, 2.7 in wide |
+| Schedule table cells | When 22, Session 24, Length 14, Seats per class 24 | 1 line per cell, 12 pt, 2.2 in columns |
+
+**Slide 2 (internal only)**
+
+| Field | Max characters | Basis |
+|---|---|---|
+| `{customer-offer-name}` | 55 | 1 line, 24 pt bold |
+| `{csm-name}` | 55 | 3 lines, 14 pt bold |
+| `{env}` | 45 | 2 lines, 14 pt bold, shares a card with `{start-time}` |
+| `{start-time}` | 33 | 1 line, 12 pt |
+| `{deadline-internal}` | 65 | 3 lines, 14 pt bold |
+| `{work-calculation}` | 60 | 3 lines, 14 pt bold |
+| `{features}`, `{format}`, `{readiness}` | 180 each | 5 lines, 12 pt, 3.3 in wide |
+| Gate labels (for example "Gate: tenant feature check") | 28 | 1 line, 12 pt bold |
+| Delivery table cells | When 14, Catalog item 30 (two IDs may wrap to 2 lines), Topic 15, Length / seats 15, Trainer 15, Est. PDc 10 | 1.5 in columns, 12 pt |
+
+How to apply the limits:
+- Shorten by rewording. Use the shortest accurate customer wording, for example "Chat, Notebooks, Outlook" instead of a full session title, and "12 PDc: 6 delivery + 6 prep; 3 MTTs" instead of a full calculation.
+- Move the detail that does not fit to the speaker notes (PDc arithmetic, date ranges and risks, source and validation dates) and keep the on-slide text a summary. Never drop a gate, an open approval or a required warning to save space.
+- Do not shrink fonts, widen boxes or move shapes to make long text fit. Fonts change only for the table rule above.
+- If a value must stay long (for example a customer name), abbreviate it consistently on the slide and give the full name in the speaker notes.
+- Before saving, count every field against this table, shorten any that exceed it, and recheck after editing. If the template's box sizes or fonts change, recompute the limits as characters per line = (box width in inches minus 0.2) x 72 / (font size x 0.5), and lines = box height in points / (font size x 1.2).
+
 ### Draft Plan 
 
 Slide #1 - provide a concise overview of the proposed training plan, highlighting key objectives, target audience, and expected outcomes. Its a customer viewed slide that contains general training plan information.
@@ -34,14 +92,14 @@ Replace the following placeholders:
 
 | Placeholder | Expected value | Example values |
 |---|---|---|
-| `{title}` | Short, customer-friendly training program title. | Contoso Copilot learning series; Copilot for Fabrikam managers: proposed plan |
+| `{title}` | Short, customer-friendly training program title. | Contoso Copilot learning series; Copilot for Fabrikam: plan |
 | `{customer-name}` | Customer's official name, department or academy. | Contoso Learning Academy; Fabrikam Finance |
-| `{period-scope}` | Training period, delivery platform and technical environment. | Q3 2030, live on Microsoft Teams, in your commercial environment |
+| `{period-scope}` | Training period, delivery platform and technical environment. | Q3 2030, live on Teams, in your commercial environment |
 | `{session-period}` | Number of sessions and proposed delivery date range. | Eight live sessions, Aug 6 to Sep 10; Two 90-minute sessions, Aug 12 |
 | `{time-zone}` | Customer's delivery time zone. | Central Time (CT); Mountain Time (MT) |
 | `{deadline}` | Full date by which customer confirmation is required. | Friday, July 12, 2030; Wednesday, July 10, 2030 |
 | `{how-runs}` | Three to five short statements describing delivery format, learning activities, environment limitations and practical application. | Live instructor-led demonstrations; No hands-on labs in this environment; Customer-relevant scenarios; Apply skills to everyday work |
-| `{step1-name}` | Name of the first learning theme: a customer-friendly group of related sessions, not a catalog code. Keep it under about 30 characters. | Create in your apps; Foundations |
+| `{step1-name}` | Name of the first learning theme: a customer-friendly group of related sessions, not a catalog code. Keep it to 25 characters or fewer. | Create in your apps; Foundations |
 | `{step1-desc}` | One short line on what the first theme covers, using only the customer's actual session topics. | Topic A, Topic B and Topic C in the app |
 | `{step2-name}` | Name of the second learning theme. | Work across tools; Go deeper |
 | `{step2-desc}` | One short line on what the second theme covers. | Topic D and Topic E together |
@@ -113,6 +171,6 @@ Create one row per proposed delivery session or offering, sorted chronologically
 - Distinguish proposed, confirmed, approved and booked arrangements.
 - Recalculate session counts, seat capacity and PDc estimates from actual inputs and applicable policies.
 - Record sources, validation dates, assumptions and detailed calculations in speaker notes.
-- Preserve the template's layout, fonts, colors and visual hierarchy. Keep text concise and prevent overflow.
+- Preserve the template's layout, fonts, colors and visual hierarchy. Keep text concise and within the content length limits, and prevent overflow (see Table capacity and fit).
 - Keep slide 1 customer-facing and slide 2 strictly **INTERNAL ONLY**.
 - Verify that no unresolved placeholders (including `{step1-name}` to `{step3-desc}`) or previous customer data remain before returning the presentation. Search every slide's text for `{`, `}`, "GCC", "Researcher", "Excel", "40 attendees" and other leftovers from the template's original customer, and keep them only when the plan truly says so.
