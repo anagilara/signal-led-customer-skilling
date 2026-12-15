@@ -1,22 +1,17 @@
 ---
 name: skilling-catalog
 description: |
-  Read-only Microsoft Technical Trainer (MTT) catalog lookup, scoped to **MOC Courseware** catalog
-  items only, from the esiadmin Dynamics 365 environment: course code and title, MTT indicator, PD
-  eligibility, official duration, delivery types and capacity by modality, audience/prerequisites,
-  solution area, and retirement status. Backed by the "Active Catalog Items" view
-  (`msdyn_incidenttype`), with a public static backup portal
-  (https://true-while.github.io/tpm-cheat-sheets/) for when esiadmin is unreachable.
-  Use when an MTT or CSM asks: "look up catalog item <code>", "is <course> PD eligible", "is <course>
+  Read-only MTT catalog lookup of MOC Courseware items from the esiadmin Dynamics 365 environment
+  ("Active Catalog Items" view, msdyn_incidenttype), with a public static backup portal
+  (https://true-while.github.io/tpm-cheat-sheets/) when esiadmin is unreachable. Returns course code
+  and title, MTT indicator, PD eligibility, official duration, delivery types, capacity by modality,
+  audience/prerequisites, solution area and retirement status.
+  Use when asked: "look up catalog item <code>", "is <course> PD eligible", "is <course>
   MTT-delivered / CAIP supported", "what's the official duration / VILT capacity for <course>", "find
-  active MOC Courseware items about <topic/product>", "what delivery types does <course> support",
-  "is <course> retired", "what's the audience / prerequisites for <course>".
-  Do NOT use for: a specific scheduled class/delivery/roster/attendance (use mtt-class-lookup),
-  self-paced Microsoft Learn modules/learning paths (use the Learn catalog search service instead —
-  this is the instructor-led ESI/MTT catalog, a different catalog), rendering an HTML report (use
-  mtt-report-builder), or a full evidence-led customer skilling journey design with routes, packages,
-  and budgets (use signal-led-customer-skilling — this skill only enriches its catalog-discovery
-  step; its MTT indicator is never proof of PD = Yes).
+  active MOC Courseware items about <topic>", "is <course> retired".
+  Do NOT use for: a scheduled class, roster or attendance (use mtt-class-lookup), self-paced Microsoft
+  Learn content, HTML reports (use mtt-report-builder), or full customer skilling journey design (use
+  signal-led-customer-skilling; its MTT indicator is never proof of PD = Yes).
 metadata:
   version: "0.1.0"
   category: productivity

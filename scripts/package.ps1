@@ -27,7 +27,7 @@ $zipPath = Join-Path $dist "signal-led-customer-skilling.zip"
 
 $itemsToPackage = @("manifest.json", "color.png", "outline.png", "skills")
 # Folders (by name, at any depth) that must never end up in the ZIP.
-$excludedFolders = @("catalog", ".github", "dist", "docs")
+$excludedFolders = @("catalog", ".github", "dist", "docs", "example")
 foreach ($item in $itemsToPackage) {
     if (-not (Test-Path (Join-Path $root $item))) {
         throw "Required item not found: $item (run this script from the unzipped repository, inside its scripts folder)"

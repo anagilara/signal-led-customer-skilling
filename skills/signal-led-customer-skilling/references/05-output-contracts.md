@@ -12,7 +12,7 @@ AdvisoryResult {
   evidence_coverage[], cohort_decisions[], package_designs[],
   delivery_scenarios[], monthly_ledger[], gates[], value_plan,
   next_actions[], sources[], change_log[], action_boundary,
-  customer_draft?
+  customer_draft?, slide_input_block?
 }
 ```
 
@@ -149,6 +149,38 @@ Title it **Questions to confirm before we finalize your session**. List the exac
 Set 60-day and 90-day observation anchors as calendar-day offsets from actual relevant completion. A proposed meeting can move to a suitable business day without changing the observation window. Do not book it. With multiple waves, keep distinct exposure cohorts; do not grant a later wave the earlier wave's maturity.
 
 If a rate is valid, calculate numerator divided by denominator; disclose the denominator and missing assessments. Do not divide by zero. A baseline-to-follow-up difference is directional evidence, not proof of causation. Time potentially released is not cash realized without customer-validated redeployment or avoided-cost assumptions. Training list price is never customer value. Do not assess individual employee or trainer performance.
+
+## Template G: Slide input block (handoff to `slide-generator`)
+
+Append this block to every result that proposes delivery sessions, as the last section before the action boundary. It is the only data `slide-generator` reads, so every value must be copied from the sections of the same result (never retyped from memory, never taken from an example), and the two must agree. Describe each item by meaning, using the field labels below. Do not use template placeholder names, slide numbers or layout wording here: `slide-generator` owns the template and maps these items to its own fields by meaning, so a template change never requires a change to this skill. The block is internal. Customer slide values are customer-safe; internal slide values are internal only. Write **TBD**, **Pending confirmation** or **Not verified** where the result has no evidence.
+
+| Item | Take the value from |
+| --- | --- |
+| Program title | Customer-view draft title (Template D) |
+| Customer name | Scope line of the customer-view draft |
+| Period, platform and environment | Period, delivery platform and environment line of the customer-view draft |
+| Session count and date range | Counted from the customer schedule table |
+| Customer teaching time zone | Named customer teaching zone |
+| Customer confirmation deadline | "Please confirm by" date of the customer-view draft |
+| Delivery format notes | Three to five format notes from the customer-view draft |
+| Learning themes | The three themes of the recommended journey in the customer-view draft (Template D item 2), in teaching order, each with a customer-friendly name and a one-line description covering every session in the schedule. Use the primary learning path labels, never catalog codes |
+| Class pattern | Classes per day, offerings per topic and seats per class from the schedule |
+| Customer confirmation list | The items the customer is asked to confirm, from the customer-view draft |
+| Customer schedule rows | One row per session from the customer schedule: date, day, local start time, customer-friendly session title, class length, seats per class (catalog evidenced or "TBD") |
+| Offering name and purpose | Customer abbreviation, offering and "SWR submission" purpose |
+| Requestor | CSM or requestor, SWR submitter and segment from the evidence register |
+| Tenant environment and delivery method | Sector gates table |
+| Session start times | Distinct session start times with time zone |
+| Internal SWR deadline | Internal SWR deadline with lead time and risk, from the lead-time gate |
+| PDc calculation | Monthly PDc ledger totals by month, built-from split, MTT count, moderator status |
+| Feature availability and fallbacks | Sector or environment gates |
+| Format and curation | Delivery format, curation, lab availability and exclusions from the package design and catalog notes |
+| Staffing and policy readiness | Proposed and backup trainers from the continuity core team and rota, qualification status, registration limits, open gates and owners |
+| Environment gate name | The real environment gate wording used in the gates table |
+| Delivery rows | One row per session from the runbook and rota: date, local start time, validated catalog item ID(s), topic, length and seats, trainer (short name), estimated PDc |
+| Speaker notes | Source IDs, read times, assumptions, PDc arithmetic and the open-gate list |
+
+Before handoff, recount sessions, seats and PDc against the ledger and confirm that no customer-view item contains a catalog code, trainer name, PDc, budget or internal gate wording. If the ledger has alternative scenarios, pass the recommended scenario in the main value and name the alternative in the PDc calculation item.
 
 ## Citation and final-review rules
 
