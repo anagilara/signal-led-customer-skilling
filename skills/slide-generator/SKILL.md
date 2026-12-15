@@ -10,7 +10,7 @@ description: |
   Do NOT use for catalog lookups, trainer capacity reports, HTML reports or Word documents.
   Output is a draft .pptx only; nothing is sent, booked or submitted.
 metadata: {
-  version: "1.1.33"
+  version: "1.1.34"
 }
 ---
 
